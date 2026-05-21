@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới Thiệu - GREEN VALLEY</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/tabler-icons.min.css">
+    <link rel="stylesheet" href="css/gioithieu.css">
+</head>
+<body>
+
+<div class="gv-wrap">
+  <nav class="gv-nav">
+    <div class="gv-logo">
+      <div class="gv-logo-img"><img src="anh/LOGO.JPG" alt="GREEN VALLEY Logo"></div>
+      <h1>GREEN VALLEY</h1>
+    </div>
+    <ul>
+      <li><a href="trangchu.html">Trang Chủ</a></li>
+      <li><a href="gioithieu.html" class="active">Giới Thiệu</a></li>
+      <li><a href="tinhnang.html">Tính Năng</a></li>
+      <li><a href="lienhe.html">Liên Hệ</a></li>
+    </ul>
+  </nav>
+
+  <section class="gv-hero">
+    <p class="sub">Khám phá trò chơi</p>
+    <h2>VỀ GAME</h2>
+    <div class="gv-tag">FARMING × FPS × SURVIVAL</div>
+
+    <div class="gv-video-row">
+      <div class="gv-video-block">
+        <video style="width:100%;height:100%;object-fit:cover;" controls>
+          <source src="anh/video.mp4" type="video/mp4">
+          Trình duyệt của bạn không hỗ trợ video.
+        </video>
+      </div>
+      <div class="gv-video-text">
+        <h3>GREEN VALLEY</h3>
+        <p>Game trồng cây kết hợp bắn súng góc nhìn thứ nhất (FPS) được phát triển bởi một nhóm sinh viên đam mê công nghệ và game. Trò chơi lấy bối cảnh trong một thung lũng xanh tươi, nơi người chơi trồng cây, thu hoạch tài nguyên và chiến đấu chống lại kẻ thù để bảo vệ thung lũng khỏi sự xâm chiếm.</p>
+        <div class="divider"></div>
+        <div class="badge-row">
+          <span class="badge">FARMING</span>
+          <span class="badge">FPS</span>
+          <span class="badge">SURVIVAL</span>
+          <span class="badge">OPEN WORLD</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gv-slider-section">
+    <div class="gv-slider-wrap">
+      <div class="gv-slider">
+        <div class="gv-slide-ph" id="gv-slide-img" style="background-size:cover;background-position:center;">
+        </div>
+        <button class="gv-slide-btn gv-prev" onclick="gvPrev()" aria-label="Trước"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+        <button class="gv-slide-btn gv-next" onclick="gvNext()" aria-label="Tiếp"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+        <div class="gv-dots" id="gv-dots"></div>
+      </div>
+      <div class="gv-info">
+        <p class="num" id="gv-num">01 / 04</p>
+        <h3 id="gv-title">Khu Rừng Sinh Tồn</h3>
+        <p id="gv-desc">Người chơi thu thập tài nguyên và bảo vệ khu rừng khỏi quái vật tấn công.</p>
+        <div class="tag-list" id="gv-tags"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="gv-footer">
+    <span class="copy">© 2026 GREEN VALLEY — All Rights Reserved</span>
+    <div class="socials">
+      <i class="ti ti-brand-facebook" aria-hidden="true"></i>
+      <i class="ti ti-brand-youtube" aria-hidden="true"></i>
+      <i class="ti ti-brand-discord" aria-hidden="true"></i>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
+
+<script>
+const slides=[
+  {title:"Khu Rừng Sinh Tồn",desc:"Người chơi thu thập tài nguyên và bảo vệ khu rừng khỏi quái vật tấn công.",tags:["SURVIVAL","RESOURCE"],img:"anh/game1.jpg"},
+  {title:"Nông Trại Xanh",desc:"Trồng cây, chăm sóc mùa màng và phát triển nông trại theo phong cách riêng.",tags:["FARMING","BUILD"],img:"anh/game2.jpg"},
+  {title:"Chiến Đấu FPS",desc:"Sử dụng nhiều loại vũ khí để tiêu diệt sinh vật nguy hiểm.",tags:["FPS","COMBAT"],img:"anh/game3.jpg"},
+  {title:"Bảo Vệ Thung Lũng",desc:"Bảo vệ GREEN VALLEY khỏi sự xâm chiếm của kẻ thù và quái vật mạnh.",tags:["DEFENSE","BOSS"],img:"anh/game4.jpg"}
+];
+let cur=0;
+const dotsEl=document.getElementById("gv-dots");
+slides.forEach((_,i)=>{
+  const d=document.createElement("div");
+  d.className="gv-dot"+(i===0?" active":"");
+  d.onclick=()=>gvShow(i);
+  dotsEl.appendChild(d);
+});
+function gvShow(i){
+  cur=i;
+  document.getElementById("gv-num").textContent=String(i+1).padStart(2,"0")+" / 04";
+  document.getElementById("gv-title").textContent=slides[i].title;
+  document.getElementById("gv-desc").textContent=slides[i].desc;
+  document.getElementById("gv-tags").innerHTML=slides[i].tags.map(t=>`<span>${t}</span>`).join("");
+  document.getElementById("gv-slide-img").style.backgroundImage=`url('${slides[i].img}')`;
+  document.querySelectorAll(".gv-dot").forEach((d,j)=>d.classList.toggle("active",j===i));
+}
+function gvNext(){gvShow((cur+1)%slides.length);}
+function gvPrev(){gvShow((cur-1+slides.length)%slides.length);}
+setInterval(gvNext,4000);
+</script>

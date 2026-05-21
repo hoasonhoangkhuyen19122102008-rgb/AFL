@@ -1,0 +1,1 @@
+console.log("Cyber Battle Website");
